@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tutti Frutti - Seguridad en Obra Civil</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #2c3e50; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .section { margin-bottom: 40px; }
+        .fixed-section { border: 2px solid #2ecc71; padding: 10px; margin-bottom: 20px; background-color: #ecf9ec; }
+        .button { padding: 10px 20px; background-color: #3498db; color: white; border: none; cursor: pointer; }
+        .button:hover { background-color: #2980b9; }
+    </style>
+</head>
+<body>
+
+<h1>Tutti Frutti - Seguridad en Obra Civil</h1>
+
+<div id="game-container"></div>
+
+<script>
+    let letters = ['C', 'O', 'S', 'A', 'P', 'I'];
+    let currentRound = 0;
+
+    function createRound(letter) {
+        let container = document.createElement('div');
+        container.className = 'section';
+        container.innerHTML = `
+            <h2>Letra: ${letter}</h2>
+            <table>
+                <tr>
+                    <th>ACTIVIDAD</th>
+                    <th>PELIGRO</th>
+                    <th>RIESGO</th>
+                    <th>MEDIDA DE CONTROL</th>
+                </tr>
+                <tr>
+                    <td><input type="text" id="actividad_${currentRound}"></td>
+                    <td><input type="text" id="peligro_${currentRound}"></td>
+                    <td><input type="text" id="riesgo_${currentRound}"></td>
+                    <td><input type="text" id="control_${currentRound}"></td>
+                </tr>
+            </table>
+            <button class="button" onclick="calcularPuntaje(${currentRound}, '${letter}')">Calcular Puntaje</button>
+            <div id="resultado_${currentRound}"></div>
+        `;
+        document.getElementById('game-container').appendChild(container);
+    }
+
+    function calcularPuntaje(round, letra) {
+        let actividad = document.getElementById(`actividad_${round}`).value.trim();
+        let peligro = document.getElementById(`peligro_${round}`).value.trim();
+        let riesgo = document.getElementById(`riesgo_${round}`).value.trim();
+        let control = document.getElementById(`control_${round}`).value.trim();
+
+        let puntaje = 0;
+        [actividad, peligro, riesgo, control].forEach(text => {
+            if (text.toUpperCase().startsWith(letra)) {
+                puntaje += 10;
+            }
+        });
+
+        let resultadoDiv = document.getElementById(`resultado_${round}`);
+        resultadoDiv.innerHTML = `
+            <div class="fixed-section">
+                <strong>Letra: ${letra}</strong><br>
+                <strong>ACTIVIDAD:</strong> ${actividad}<br>
+                <strong>PELIGRO:</strong> ${peligro}<br>
+                <strong>RIESGO:</strong> ${riesgo}<br>
+                <strong>MEDIDA DE CONTROL:</strong> ${control}<br>
+                <strong>PUNTAJE:</strong> ${puntaje} puntos
+            </div>
+        `;
+
+        // Disable inputs
+        document.getElementById(`actividad_${round}`).disabled = true;
+        document.getElementById(`peligro_${round}`).disabled = true;
+        document.getElementById(`riesgo_${round}`).disabled = true;
+        document.getElementById(`control_${round}`).disabled = true;
+
+        // Add next round if available
+        currentRound++;
+        if (currentRound < letters.length) {
+            createRound(letters[currentRound]);
+        }
+    }
+
+    // Start the game with the first letter
+    createRound(letters[currentRound]);
+</script>
+
+</body>
+</html>
